@@ -60,7 +60,10 @@ or disconnect during domain reloads; that is normal):
 2. `Apartment/Build Apartment Scene`: wait for a new `[ApartmentSetup] done`; check the
    `[DoorSetup]` door count.
 3. `Apartment/Bake Lighting`: wait for a new `occlusion baked` (~3-4 min). Never edit C#
-   during a bake.
+   during a bake. Check for `Light Volume atlas linked (...LightVolumeAtlas.asset`: on PC,
+   LTCGI's post-process material needs the saved atlas, or every moving thing and avatar
+   renders black by day. Render-check moving parts with the lamps off
+   (`LightingSetup.QuietForBake` via reflection, then `RestoreAfterBake`).
 4. After committing the PC scene: `Apartment/Build Quest Scene` (another bake), commit
    `apartment_quest*`, then reopen `Assets/Apartment/Scenes/apartment.unity`.
 

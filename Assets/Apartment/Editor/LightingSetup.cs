@@ -469,21 +469,113 @@ public static class LightingSetup
                 gen.Invoke(null, new object[] { manager });
                 break;
             }
+            // Wait for the package to save the packed atlas as an asset (it does so a moment after
+            // packing). Not LightVolumeAtlas != null: with LTCGI that's its RenderTexture, set from
+            // the start, and the scene got saved holding the unsaved atlas (see LinkSavedAtlas).
+            var lvm = (VRCLightVolumes.LightVolumeManager)manager;
+            var before = lvm.LightVolumeAtlasBase;
             double deadline = EditorApplication.timeSinceStartup + 120;
             void SaveWhenPacked()
             {
-                var atlas = new SerializedObject(manager).FindProperty("LightVolumeAtlas").objectReferenceValue;
-                if (atlas == null && EditorApplication.timeSinceStartup < deadline)
+                var atlas = lvm.LightVolumeAtlasBase;
+                bool saved = atlas != null && atlas != before && AssetDatabase.Contains(atlas);
+                if (!saved && EditorApplication.timeSinceStartup < deadline)
                     return;
                 EditorApplication.update -= SaveWhenPacked;
+                bool linked = LinkSavedAtlas();
                 EditorSceneManager.MarkSceneDirty(manager.gameObject.scene);
                 EditorSceneManager.SaveScene(manager.gameObject.scene);
-                Debug.Log(atlas != null ? "[LightingSetup] bake done, Light Volume atlas packed" : "[LightingSetup] Light Volume atlas didn't pack");
+                Debug.Log(linked ? "[LightingSetup] bake done, Light Volume atlas packed" : "[LightingSetup] Light Volume atlas didn't pack");
                 PruneLightVolumeTemp(manager.gameObject.scene.path);
                 BakeOcclusion();
             }
             EditorApplication.update += SaveWhenPacked;
         }
         EditorApplication.update += Wait;
+    }
+
+    // LTCGI's adapter post-processes the Light Volume atlas (adding the TV's light) through a
+    // material in its package, LV_Mat_LTCGI, and the world samples that output, not the atlas.
+    // A material asset can only keep a reference to a saved asset. Pointed at the in-scene
+    // atlas a bake can leave, the material lost it on the next reload and in the build, so by
+    // day every room volume read black, and doors, drawers, cabinet doors and avatars with it
+    // (2026-11-06). This points the manager at the saved LightVolumeAtlas.asset (writing it
+    // first if it's missing or stale), feeds it to the post-processors and saves them.
+    // Runs after every bake and before every VRChat build (the package material is
+    // gitignored, so a fresh checkout or a package update resets it).
+    [MenuItem("Apartment/Link Light Volume Atlas")]
+    public static bool LinkSavedAtlas()
+    {
+        var manager = Object.FindObjectOfType<VRCLightVolumes.LightVolumeManager>();
+        if (manager == null)
+            return false;
+        var scene = manager.gameObject.scene;
+        var atlas = manager.LightVolumeAtlasBase;
+        if (atlas == null)
+        {
+            Debug.LogWarning("[LightingSetup] the Light Volume manager has no atlas: run Apartment/Bake Lighting");
+            return false;
+        }
+        bool changed = false;
+        if (!AssetDatabase.Contains(atlas))
+        {
+            var path = scene.path.Substring(0, scene.path.Length - ".unity".Length) + "/VRCLightVolumes/LightVolumeAtlas.asset";
+            var saved = AssetDatabase.LoadAssetAtPath<Texture3D>(path);
+            if (saved == null)
+            {
+                saved = Object.Instantiate(atlas);
+                AssetDatabase.CreateAsset(saved, path);
+            }
+            else if (!SameVoxels(saved, atlas))
+            {
+                EditorUtility.CopySerialized(atlas, saved);
+                EditorUtility.SetDirty(saved);
+                AssetDatabase.SaveAssetIfDirty(saved);
+            }
+            manager.LightVolumeAtlasBase = saved;
+            changed = true;
+        }
+        // The manager's own refresh hands the base atlas to each post-processor's material.
+        typeof(VRCLightVolumes.LightVolumeManager)
+            .GetMethod("EditorRefreshAtlasPostProcessors", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public)
+            ?.Invoke(manager, null);
+        foreach (var m in manager.AtlasPostProcessorMaterials.Where(m => m != null))
+        {
+            EditorUtility.SetDirty(m);
+            AssetDatabase.SaveAssetIfDirty(m);
+        }
+        typeof(VRCLightVolumes.LightVolumeTools).Assembly.GetType("VRCLightVolumes.LightVolumeManagerEditorBackend")
+            ?.GetMethod("CopyProxyToUdon", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public, null, new[] { typeof(Component) }, null)
+            ?.Invoke(null, new object[] { manager });
+        if (changed)
+        {
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+        Debug.Log($"[LightingSetup] Light Volume atlas linked ({AssetDatabase.GetAssetPath(manager.LightVolumeAtlasBase)}, {manager.AtlasPostProcessorMaterials.Length} post-processors{(changed ? ", scene saved" : "")})");
+        return true;
+    }
+
+    static bool SameVoxels(Texture3D a, Texture3D b)
+    {
+        if (a.width != b.width || a.height != b.height || a.depth != b.depth || a.format != b.format)
+            return false;
+        var pa = a.GetPixels();
+        var pb = b.GetPixels();
+        for (int i = 0; i < pa.Length; i++)
+            if (pa[i] != pb[i])
+                return false;
+        return true;
+    }
+
+    class LinkAtlasBeforeBuild : VRC.SDKBase.Editor.BuildPipeline.IVRCSDKBuildRequestedCallback
+    {
+        public int callbackOrder => 69;     // after LTCGI's own build hook (68)
+        public bool OnBuildRequested(VRC.SDKBase.Editor.BuildPipeline.VRCSDKRequestedBuildType type)
+        {
+            if (type == VRC.SDKBase.Editor.BuildPipeline.VRCSDKRequestedBuildType.Scene)
+                LinkSavedAtlas();
+            return true;
+        }
     }
 }
