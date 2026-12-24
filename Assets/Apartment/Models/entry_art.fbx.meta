@@ -9,6 +9,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: entry_art
     second: {fileID: 2100000, guid: 2071cf7d1940c9d478d867b6d5ab57c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: hall_canvas
+    second: {fileID: 2100000, guid: 59d8db9d1b9a94647bce600817912bbc, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

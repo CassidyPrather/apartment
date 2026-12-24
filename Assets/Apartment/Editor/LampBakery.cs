@@ -51,7 +51,9 @@ public static partial class LampBake
         s.renderSettingsUserRenderMode = (int)ftRenderLightmap.RenderMode.FullLighting;
         s.renderSettingsBounces = 7;
         s.renderSettingsGISamples = bounceSamples;
-        s.renderSettingsTileSize = 256;                  // small pieces of work, so the desktop gets its turn on the card
+        // Small pieces of work, so the desktop gets its turn on the card. Only 32, 128, 512 or 1024: Bakery's window rounds anything
+        // else down when it repaints, then reads the probes into too small a buffer and takes Unity down with it (2026-12-24).
+        s.renderSettingsTileSize = 128;
         s.renderSettingsPriority = 1;
         s.renderSettingsUnwrapUVs = false; s.renderSettingsForceDisableUnwrapUVs = false;     // the models bring their own
         s.renderSettingsUnloadScenes = false;

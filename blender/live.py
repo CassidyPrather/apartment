@@ -294,7 +294,7 @@ def world(views):
             a = [float(q) for q in w.split(",")]
             cs += f'Live.Shot("{img}",{v([q * IN for q in a[:3]])},{v([t - e for e, t in zip(a, a[3:6])])},new Vector3(0,0,1),{a[6] if len(a) > 6 else 50}f,1000,1000);'
             looks.append({"img": img, "photo": None, "turn": 0})
-    unity('LampBake.Preview(true,1.6f);' + cs + 'return "";')
+    unity('LampBake.Preview(true,1.25f);' + cs + 'return "";')
     sheet(looks)
 
 

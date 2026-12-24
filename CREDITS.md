@@ -39,7 +39,7 @@ names before inventing new ones. Real brands are never recorded here.
 | Lathertron | `shower_caddy` | Gold droplet with bubbles; brown serif lowercase wordmark. |
 | Limeyish | `dining_clutter` | A half lime slice beside a white lowercase wordmark on a green panel, over speckled white. |
 | loafington, Beans? probably, veg probably | `counter_corner`, `kitchen_clutter` | Bread and food labels |
-| Long Way Home, Pelican Shore, No Nap, Roller League Good Knees | `bedroom_wall_art` | Own posters |
+| (no parody: the real prints, posters, keychains and canvas, `bedroom_art`, `hall_canvas`, `pictures` and `mouse_pad` albedo textures, are photo-derived and stay out of git) | `bedroom_wall_art`, `entry_art`, `room_bits`, `desk` | Blank on a fresh clone |
 | Mister Sippy, Brewed Filters, Hot-ish | `kitchen_clutter`, `counter_coffee` | Coffee maker and coffee things |
 | Noodle Goblin, Crunchums, tidypod, Hoopla, moo | `bedroom_corner` | Boxes on the bedroom floor |
 | Paperling | `tv_wall` | Printer paper box |
