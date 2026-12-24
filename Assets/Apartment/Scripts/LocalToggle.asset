@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: LocalToggle
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 029b63b8619808841bde09071f8e99a5,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 0023d3c365654ac4dbb2db0d75a3c25d,
     type: 2}
   udonAssembly: 
   assemblyError: 

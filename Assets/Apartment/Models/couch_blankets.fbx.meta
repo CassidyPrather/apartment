@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: cfcb439f290a1f649b5e4709d1a6c2cc
+guid: d48e35830e2507049adf0b43c2e75d25
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,8 +7,18 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: couch_blankets
-    second: {fileID: 2100000, guid: a946fbc11ce3a3c4aa5b48e263c19c8c, type: 2}
+      name: fleece_bunny
+    second: {fileID: 2100000, guid: 35f5e4eb045ae3640b649775e28c0af5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: fleece_swirl
+    second: {fileID: 2100000, guid: 1fa9b5953490dc14aa7eafa4e8853834, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: knit_cat
+    second: {fileID: 2100000, guid: d7143289ac72cbe4d96e4194e6a3e896, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +63,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -67,7 +77,7 @@ ModelImporter:
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
-    secondaryUVHardAngle: 70
+    secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 20
     secondaryUVMinObjectScale: 1

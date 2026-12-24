@@ -7,8 +7,38 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: burner
+    second: {fileID: 2100000, guid: 77eb1bbdefbe5f347b0cc658a7c23fa7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: cooktop
+    second: {fileID: 2100000, guid: 8887cf422373ed3439b74b140087efb0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: enamel_cream
+    second: {fileID: 2100000, guid: a664a43b39a037545acd78077be85962, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: enamel_white
+    second: {fileID: 2100000, guid: 2b6fd783e41f1274e8f4e5a211e4c669, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: range
     second: {fileID: 2100000, guid: 36dd8f45389c90f428f516600fdd06b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: range_decal
+    second: {fileID: 2100000, guid: e0fc6e54083f9684ca17b0625261d88a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +83,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

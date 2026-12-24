@@ -9,6 +9,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: dining_clutter
     second: {fileID: 2100000, guid: 399cfd18475e6fa4888770fa8779a3c0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dining_clutter_clear
+    second: {fileID: 2100000, guid: 4b7fd3ccecfc2644094a6b9a6e75397e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dining_clutter_decal
+    second: {fileID: 2100000, guid: c3b1b5a5bcaf4ae4098137aa446d38b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +68,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

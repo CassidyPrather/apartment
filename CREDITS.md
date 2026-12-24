@@ -19,68 +19,44 @@ names before inventing new ones. Real brands are never recorded here.
 
 | Parody | Appears on | Description |
 | --- | --- | --- |
-| tadpole link | `router` (lid wordmark) | Lowercase wordmark with a tadpole glyph. Logo: `blender/lib/textures/logos/tadpole_link.svg` |
-| Motorboat | `modem` (LED strip badge) | Speedboat and wake inside a ring. Logo: `blender/lib/textures/logos/motorboat.svg` |
-| squintscreen | `vr_headset` (strap badge) | Lowercase wordmark with a smile arc on a round badge. Logo: `blender/lib/textures/logos/squintscreen.svg` |
-| tumblewump | `washer_dryer` (control strip) | Round porthole outline holding three tumbling bubbles, with a lowercase italic bold wordmark. Logo: `blender/lib/objects/washer_dryer/logos/tumblewump.svg` |
-| Noodle Goblin | `floor_boxes` (noodle-cup case) | A green grinning cup with three grey steam curls beside a bold red two-line wordmark on a white rounded panel. Logo: `blender/lib/objects/floor_boxes/logos/noodle_goblin.svg` |
-| Crunchums | `floor_boxes` (snack-bar wrappers) | A wobbly golden bar with a small smile beside a red rounded lowercase wordmark on a white oval. Logo: `blender/lib/objects/floor_boxes/logos/crunchums.svg` |
-| Moonpouch | `hanging_bags` (tan hobo bag print) | An all-over repeat of small dark-brown crescent moons alternating with dots on tan; no letters or wordmark. Pattern painted in `textures.py`, no SVG. |
-| Mage Night-Light | `media_hutch` | Red-brown box; a long silver sword with a glowing night-light bulb pommel; dark condensed title outlined in cream; "FOR 1-4 NAPPERS". |
-| WHIZ-ISH | `media_hutch` | Small black rectangular publisher badge with white lettering. |
-| Avaloaf | `media_hutch` | Grey stone-wall box; a bread loaf wearing a knight's helmet; gold engraved title. |
-| One Desk Dungeon | `media_hutch` | Dark grey brick box; outlined white condensed title; a small flame. |
-| Mascarpone | `media_hutch` | Dark red box, thin gold frame, gold script title. |
-| Maiden's Quiche | `media_hutch` | Pale blue box; maroon band with a gold whisk emblem. |
-| Dunno Now | `media_hutch` | Dark teal box; pale condensed title; a play-button circle. |
-| Tragedy Hula-Hooper | `media_hutch` | Black box; nine small cartoon figures twirling coloured hoops. |
-| SLOTHS | `media_hutch` | Black marbled box; big white title; a grey disc. |
-| Sushi No-Party | `media_hutch` | Red wave-pattern box; a happy and a sulking rice ball; a round white chicken. |
-| Tragic Maze | `media_hutch` | White box; tan square with a green maze; red "NAP OF THE YEAR" pawn trophy. |
-| EXIT-ish: The Professor's Lost Keys | `media_hutch` | Dark upright box; candle glow and a planet over a desk; teal-framed title. |
-| COSMOSS | `media_hutch` | White vertical lettering on a blue side band. |
-| Deceptiscone | `media_hutch` | Dark red box; cream serif title; a scone. |
-| Sidereal Confusion | `media_hutch` | Navy starfield; thin wide-spaced white title; a yellow "?". |
-| Dixit Didn't | `media_hutch` | Tan-to-blue whimsical box; doorway, tower and rabbit silhouettes; ornate teal title. |
-| Raptoast | `media_hutch` | Olive box; an explorer with binoculars; a green dinosaur holding toast. |
-| Valiant Snores | `media_hutch` | Ochre framed box; two warriors in nightcaps; red shield title. |
-| The Mild Unknown Tarot | `media_hutch` | Black deck box; rainbow ring behind a white mandala. |
-| Quinoa | `media_hutch` | Cream box, red border; a pagoda silhouette; gold 3D title; a bowl of grains. |
-| Mellow & Yawnzee | `media_hutch` | Yellow-green brush-stroke hills; red serif title. |
-| Tigers & Euphemisms | `media_hutch` | Blue glazed-brick box; a striped cat relief; gold title. |
-| Tiny Frowns (+ Villain-agers, Fortune Cookie) | `media_hutch` | Sky-and-meadow boxes; a frowning timber-frame house; wooden signboard title. |
-| EGG | `media_hutch` | Red shield badge with white "EGG". |
-| Spirit Eyeland / Greater Than Gnomes | `media_hutch` | Birch-ply organiser box with finger joints and an engraved arched title. |
-| Battletuck / CATNAP | `media_hutch` | Black box; a stocky mech tucked under a red blanket; white title with a gold triangle; yellow badge. |
-| Decent: Journeys in the Mildly Dim | `media_hutch` | Blue-teal box; a small adventurer; pale blue title. |
-| Blood Bowl of Soup | `media_hutch` | Black box; an armoured helmet over a steaming soup bowl; white serif title. |
-| Iconoclutter (Castle Splash, Bathtubgrounds, Level Snax, Lunch Break) | `media_hutch` | Dark purple/navy boxes; red slash behind an italic logo; one cartoon hero each. |
-| Book spines (Sherapy, Slightly Dampened, Awakened Cods, Prune, House of Leeks, Teach Yourself SQUEAL...) | `media_hutch` | Plain coloured spines with invented titles, no author names. |
-| Humdinger / Mini Mumbler | `cassette_player` | Orange ring holding a curly "H" whose uprights are two tape reels; orange bold italic model name. |
-| Lathertron | `tub_niche_clutter` (pump bottles) | Gold droplet with bubbles; brown serif lowercase wordmark. |
-| Snowstopper | `tub_niche_clutter` (dark blue bottle) | Teal disc with a white six-armed flake struck by a bar; navy condensed caps. |
-| Sprig & Twig | `tub_niche_clutter` (sage bottles) | Line-drawn five-leaf sprig; italic serif. |
-| Plumbubble | `tub_niche_clutter` (purple body wash) | Three violet bubbles; white rounded lowercase. |
-| Smudgebuster | `tub_niche_clutter` (wipes box) | Navy lowercase with a wipe swoosh. |
-| Fluffballs | `tub_niche_clutter` (cotton bag) | Three teal-outlined puffs; rounded lowercase. |
-| Gnatnap | `tub_niche_clutter` (insect-trap box) | Sleeping cartoon gnat with "z z"; purple lowercase. |
-| Picnic Panic | `tub_niche_clutter` (ant-bait box) | Red gingham square with an ant; blue italic caps. |
-| Rolly Polly | `tub_niche_clutter` (toilet-paper wrappers) | Smiling white roll; white rounded wordmark. |
-| Kumquat | `dining_clutter` (sky-blue laptop lid) | A thin ring holding a small sideways oval citrus with two leaves; grey-blue, no letters. |
-| Limeyish | `dining_clutter` (lime seltzer cans) | A half lime slice beside a white lowercase wordmark on a green panel, over speckled white. |
-| Glacier Burp | `dining_clutter` (red seltzer can) | A lopsided white ice-cube outline with rising bubbles; tall white condensed wordmark on red. |
-| Pinchy | `dining_clutter` (seasoning shaker) | Blue rounded badge with a white wordmark and a little crab claw, red italic "sprinkle!", yellow label. |
-| Sardeen Machine | `dining_clutter` (fish tin) | A white fish with a red eye and a red rounded wordmark on a yellow band. |
-| Mister Sippy | `kitchen_clutter` (drip coffee maker badge) | A white cup with a bent straw and a steam curl, then a spaced white bold wordmark on black. |
-| Soakington | `kitchen_clutter` (12-roll paper-towel pack) | A navy water drop wearing a small gold crown; big navy italic serif wordmark; "PREMIUM-ISH TOWELS". |
-| Napsody | `kitchen_clutter` (napkin packs) | Three coloured note-heads on a white staff line; white italic wordmark on a blue rounded panel. |
-| grumbleworks | `range` (backguard badge), `dishwasher` (panel badge) | A small dark rounded badge with a lumpy white cloud glyph and a bold lowercase wordmark. |
-| zapwhistle | `microwave` (top band) | A grey zigzag bolt beside a lowercase grey wordmark. |
-| Slatherby | `bath_clutter` (lotion pump bottle) | Navy oval, white droplet, italic serif wordmark. |
-| Swishco | `bath_clutter` (mouthwash) | Teal wave under a rounded lowercase wordmark. |
-| Scrubtastic | `bath_clutter` (blue shower spray) | Yellow starburst; navy slanted two-line wordmark. |
-| Germinator | `bath_clutter` (disinfectant spray) | White oval with a green germ wearing sunglasses; blue script wordmark. |
-| Gunk-B-Gone | `bath_clutter` (degreaser) | Navy blob crossed by a red slash; stacked bold wordmark. |
-| Smudgebuster | `bath_clutter` (makeup-wipes pack) | Navy bar, pale-blue sparkle, white lowercase wordmark (same name as the niche's wipes box). |
-| Wallaboo | `bath_clutter` (purple hair spray) | Cream circle, purple swoosh, serif wordmark. |
-| Mist Opportunity | `bath_clutter` (black setting spray) | Three white mist dots over a thin stacked wordmark. |
+| All board games and book spines | `hutch_items`, `games_hutch` | Own covers, one design each: Mage Night-Light, WHIZ-ISH, Avaloaf, One Desk Dungeon, Mascarpone, Maiden's Quiche, Dunno Now, Tragedy Hula-Hooper, Sushi No-Party, Tragic Maze, EXIT-ish: The Professor's Lost Keys, COSMOSS, Deceptiscone, Sidereal Confusion, Dixit Didn't, Raptoast, Valiant Snores, The Mild Unknown Tarot, Quinoa, Mellow & Yawnzee, Tigers & Euphemisms, Tiny Frowns, EGG, Spirit Eyeland / Greater Than Gnomes, Battletuck / CATNAP, Decent: Journeys in the Mildly Dim, Blood Bowl of Soup, Iconoclutter |
+| Breathe-ish, swampbasics (vitamaybe, Ahem DM), Sneezeless, Croak Relief, Owtinol, Boo-Boo Tape, croakseptic | `linen_first_aid`, `linen_shelf_4` | Medicine boxes |
+| Cat Astrology, Knots for naps | `cable_box` | Books by the plant |
+| chillvana | `portable_ac` | Air conditioner and its spec sheet |
+| Chipsy, chippy, softish, fluffballs, Dermalade, Silkish | `linen_shelf_2`, `linen_shelf_3` | Cotton, tissues and lotions |
+| Clean Fears | `counter_coffee` | Yellow spray bottle |
+| Coldsnap, Wrinklope, Unstinkable, zit happens, beigeful, Loo Lagoon | `bath_counter_items`, `toilet_top`, `bath_floor_items` | Bathroom bottles and tubes |
+| Dr. Squawk, Nutty Petal, Mocha & Bee | `dresser`, `dresser_plush` | Tins and boxes among the plushies |
+| Dribble Ultra | `counter_corner` | Dish soap |
+| fizzle, Oat Puffs, fresh brite, Quillhaven | `tv_wall`, `room_bits` | Boxes, papers and a book by the TV |
+| Germinator | `bath_counter_items` | White oval with a green germ wearing sunglasses; blue script wordmark. |
+| Glacier Burp | `dining_clutter` | A lopsided white ice-cube outline with rising bubbles; tall white condensed wordmark on red. |
+| gnatnap, Picnic Panic, HAUL, glowmo, Coilworks, hunch test | `linen_shelf_1`, `linen_shelf_2` | Boxes in the linen cupboard |
+| Grumble Grounds | `counter_coffee` | Coffee bag |
+| grumbleworks | `range`, `dishwasher` | Appliance badge |
+| kettlish | `counter_corner` | Kettle |
+| Lathertron | `shower_caddy` | Gold droplet with bubbles; brown serif lowercase wordmark. |
+| Limeyish | `dining_clutter` | A half lime slice beside a white lowercase wordmark on a green panel, over speckled white. |
+| loafington, Beans? probably, veg probably | `counter_corner`, `kitchen_clutter` | Bread and food labels |
+| Long Way Home, Pelican Shore, No Nap, Roller League Good Knees | `bedroom_wall_art` | Own posters |
+| Mister Sippy, Brewed Filters, Hot-ish | `kitchen_clutter`, `counter_coffee` | Coffee maker and coffee things |
+| Noodle Goblin, Crunchums, tidypod, Hoopla, moo | `bedroom_corner` | Boxes on the bedroom floor |
+| Paperling | `tv_wall` | Printer paper box |
+| Pinchy | `dining_clutter` | Blue rounded badge with a white wordmark and a little crab claw, red italic "sprinkle!", yellow label. |
+| Plumbubble | `shower_caddy` | Three violet bubbles; white rounded lowercase. |
+| Rice Capade, Slice of Life | `kitchen_clutter`, `counter_corner` | Rice sack and bread bag |
+| Rolly Polly, Towelings | `linen_floor`, `linen_pile` | Paper rolls |
+| Sardeen Machine | `dining_clutter` | A white fish with a red eye and a red rounded wordmark on a yellow band. |
+| Slatherby | `bath_counter_items` | Navy oval, white droplet, italic serif wordmark. |
+| Oweezap, Clicksy | `couch_items` | Pain gel box and a TV remote |
+| comfi | `sneakers` | Shoe label |
+| Smudgebuster, Scrubtastic, Mist Opportunity, Gunk-B-Gone | `bath_counter_items`, `linen_shelf_1` | Wipes and sprays |
+| Snowstopper | `shower_caddy` | Teal disc with a white six-armed flake struck by a bar; navy condensed caps. |
+| Soakington, Napsody, Zippo-Loppo | `kitchen_clutter` | Paper towels, napkins and bags on the fridge |
+| Sprig & Twig | `shower_caddy` | Line-drawn five-leaf sprig; italic serif. |
+| Sunny | `tv_wall` | Cardboard game box |
+| Swishco | `bath_counter_items` | Teal wave under a rounded lowercase wordmark. |
+| tumblewump | `washer_dryer` | Control strip wordmark |
+| Vaguely State University | `entry_art` | The framed diploma, with nobody's name on it |
+| verve, Dangly | `room_bits`, `cable_box` | Small tags and labels |
+| Wallaboo | `bath_counter_items` | Cream circle, purple swoosh, serif wordmark. |

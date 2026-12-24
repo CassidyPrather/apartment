@@ -96,3 +96,20 @@ Assets/Apartment/Textures/cassette_player_art_albedo.png*
 # The SDK's sample world scene
 /[Aa]ssets/Scenes/
 /[Aa]ssets/Scenes.meta
+
+# Bakery (a paid asset, installed locally; never committed)
+/Assets/Bakery/
+/Assets/Bakery.meta
+/Assets/Editor/x64/
+/Assets/Editor/x64.meta
+/Assets/BakeryLightmaps/
+/Assets/BakeryLightmaps.meta
+/Assets/Settings/BakeryProjectSettings.asset
+/Assets/Settings/BakeryProjectSettings.asset.meta
+/bakery_times.log
+# Only hold ignored Bakery files
+/Assets/Editor.meta
+/Assets/Settings.meta
+# Working copies VRC Light Volumes makes while it bakes
+/Assets/Apartment/Scenes/apartment/VRCLightVolumes/Temp/
+/Assets/Apartment/Scenes/apartment/VRCLightVolumes/Temp.meta

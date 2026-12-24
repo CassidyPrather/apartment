@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 422666a29a24ef14f976b6fa31ff1add
+guid: 6ae8d89b405e29146b3612aa68233d00
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,13 +7,28 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: office_chair
-    second: {fileID: 2100000, guid: 7c1b027f13141cf4696120d7d920c577, type: 2}
+      name: chair_mat
+    second: {fileID: 2100000, guid: c55c9bbe683cc2045a63252e3745a679, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: office_chair_mat
-    second: {fileID: 2100000, guid: b25d1a2323bcf084e984a3b7c9f917ac, type: 2}
+      name: cushion_brown
+    second: {fileID: 2100000, guid: b2f1dd1e5ad3b534c98e912b46177d02, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: office_navy
+    second: {fileID: 2100000, guid: f5c28de0c7043394599a2e4823c9106c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: twill_tan
+    second: {fileID: 2100000, guid: b6d5e341ac7ecab418275ec82d0d5b2f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -58,7 +73,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -72,7 +87,7 @@ ModelImporter:
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
-    secondaryUVHardAngle: 70
+    secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 20
     secondaryUVMinObjectScale: 1

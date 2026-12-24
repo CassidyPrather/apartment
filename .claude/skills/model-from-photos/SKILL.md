@@ -1,81 +1,51 @@
 ---
 name: model-from-photos
-description: The apartment world's current build pipeline - object packages built headless in Blender, textures in headless GIMP, then Unity import / scene build / bake / Quest rebuild, render checks and commit. Use when modelling or fixing any object from the reference photos and captures, or when rebuilding the Unity scene.
+description: How objects in the apartment world are modelled - live in one open Blender scene, one small step at a time, each step looked at beside the scan photo, each finished piece sent straight into the open Unity scene. Use when modelling or fixing any object from the reference photos and captures.
 ---
 
-# Model From Photos: the pipeline
+# Model from photos, live
 
-The rules (Privacy, Branding, Fidelity, budgets, git) are in the repo `SKILL.md`. This
-file is the mechanics. Parallel object agents get `object-agent-brief.md`.
+The target is photoreal: the picture from the scan's own camera should pass for the photo.
+The rules (privacy, branding, git) are in the repo `SKILL.md`. This file is how the work goes.
 
-## 1. Evidence first
+There are no recipes and no build. `blender/apartment.blend` is the source, and it is worked on
+by hand, a step at a time, with a look after every step. If a script would make a whole object
+in one go, split it.
 
-- Photos: `Reference/IMG_*.jpg`, `PXL_*.jpg`. Capture frames:
-  `Reference/lidarseries-splat/*/COLMAP_Text_Model/images/wide_*.jpg`. Per-object work
-  folders `Reference/<name>_work/` often already hold crops and photo|render|overlay
-  sheets (`sbs_*.jpg`); look there before re-deriving anything.
-- `Read` downsamples; crop at full resolution with PIL (use `r'C:/...'` paths in
-  `python -c`, never `$TEMP` with backslashes).
-- Model only what the evidence shows. Tag every dimension SCAN / PHOTO / TAPE / EST in
-  the package docstring. List gaps as exact photo requests.
+## The loop
 
-## 2. Build an object package
+1. `python blender/live.py open` starts Blender in the background with the scene.
+2. `live.py find L x0 x1 y0 y1 z0 z1` picks the scan's best close-ups of a spot (plan inches)
+   into `Reference/live/find.jpg`. Study those before touching anything.
+3. Change **one** thing: `live.py do step.py L231`. It is saved, rendered from that scan frame
+   under the room's own lamps, and placed under the photo in `Reference/live/look.jpg`.
+4. Open the picture. Name what differs (shape, edge, colour, gloss, wear, light) and fix the
+   biggest difference next. Go again until nothing stands out, then look closer.
+5. `live.py put <piece>` sends that piece to the open Unity scene. A piece that is already
+   there keeps its object, scripts and wiring. `live.py world L231` shows it there.
 
-`blender/lib/objects/<name>/object.py` (+ `textures.py`, `logos/*.svg`). Contract in
-`blender/lib/build_object.py`'s docstring. Plan-coordinate packages sit on a marker at
-(0,0,0) in `shell_layout.py` PLACES; `<pkg>__<suffix>` places another copy.
+Order within a piece: big shape, edges and seams, surface, wear and dirt, then its shadow
+and contact with what it stands on.
 
-```bash
-"/c/Program Files/Blender Foundation/Blender 5.0/blender.exe" -b --factory-startup \
-  -P blender/lib/build_object.py -- <name> [--no-render]      # FBX + manifest + blender/out/<name>/
-python blender/lib/textures/gimp_headless.py --object <name>   # atlas PNGs
-"/c/Program Files/Blender Foundation/Blender 5.0/blender.exe" -b --factory-startup --python-expr \
-  "STEPS={'render':False,'export':True}; __file__=r'C:/Source/apartment/blender/lib/build_shell.py'; exec(open(__file__).read())"
-```
-Rebuild the shell whenever PLACES changes (the markers live in the shell FBX). After a
-texture run, check the PNG mtimes: a Unity file lock makes writes fail silently.
+## What makes it read as real
 
-Gotchas:
-- `common.Builder.to_object()` orients normals as if pieces were closed: open bowls
-  (sinks, tubs) come out inside out and Unity culls them. Add a pass that faces the
-  bowl's faces toward an eye above it (`vanity`, `kitchen_cabinets._face_bowls_up`).
-- Unity culls back faces; thin sheets (liners, cloth) need both windings.
-- Transparent parts: a second material `{"mode": "transparent", "alpha": a}` in
-  MATERIALS, a region aliased in the atlas, `collapse_materials` mapping to it.
-- Fully metallic greys mirror the brown room; worn steel reads right at metallic ~0.6.
-- Organic things (cloth, plushes, futon) are modelled or simulated in the live Blender
-  MCP and saved to `blender/assets/<name>.blend`; the package appends from it.
-  Cloth: collision objects must be visible; recreate the object to rerun a cached sim;
-  `create_grid(x_segments=n)` gives n+1 verts per row; solidify side decides what pokes
-  through a layer on top; lift a top layer off the one below with a smoothed push, never
-  per-vertex (it tears).
+- Surfaces come from scan pixels with the light taken out, or from measured maps, at real
+  scale. A flat colour with noise is a placeholder.
+- No perfect edges: bevels, sag, gaps, crooked placement, as the photo shows.
+- Gloss varies across a surface: fingerprints, wear, dust.
+- Printed things get a full, plausible design with parody names, never a sketch.
 
-## 3. Unity (UnityMCP, port 8080; the user runs /mcp if it dropped)
+## Traps
 
-Order, each waited on in `%LOCALAPPDATA%/Unity/Editor/Editor.log` (menu calls time out
-or disconnect during domain reloads; that is normal):
-1. `Apartment/Import Objects`: count `[ObjectImporter] done` lines BEFORE the call and
-   wait for a NEW one. Building before it lands gives 0-vertex atlased meshes or misses
-   new prefabs (check with a 0-vertex count over `apartment`'s MeshFilters).
-2. `Apartment/Build Apartment Scene`: wait for a new `[ApartmentSetup] done`; check the
-   `[DoorSetup]` door count.
-3. `Apartment/Bake Lighting`: wait for a new `occlusion baked` (~3-4 min). Never edit C#
-   during a bake.
-4. After committing the PC scene: `Apartment/Build Quest Scene` (another bake), commit
-   `apartment_quest*`, then reopen `Assets/Apartment/Scenes/apartment.unity`.
-
-Render checks via `execute_code` (plan inches -> Unity: `U(x,y,z) = (-x*S, z*S, -y*S)`,
-`S = 0.0254*1.2`): a temp Camera + RenderTexture, `ReadPixels`, write PNGs to
-`blender/out/<dir>/`, destroy everything. Set `cam.useOcclusionCulling = false` if the
-scene changed since the last bake. Write `UnityEngine.Object`, not `Object`. Raycast with
-temporary MeshColliders to find what a pixel is (filter to your colliders).
-Hard edges on probe-lit moving parts are Light Volume boundaries (see
-`LightingSetup.OpenEdges`), not textures.
-
-## 4. Ship
-
-- `git add -A -- . ':!<untracked junk>'`; the pre-commit hook runs the checks.
-- Before any push: `git log origin/main..main --name-only --format=` must list none of
-  the gitignored photo albedos (bedroom_fixtures, living_wall_art, desk_computer,
-  own_art, media_hutch_art, cassette_player_art).
-- Parody names go in the `CREDITS.md` ledger. VRChat uploads only when asked.
+- Unity draws front faces only. Thin sheets need thickness or both sides.
+- A freshly put piece is lit from the volumes until the next bake.
+- Material names in Blender must match `Assets/Apartment/Materials/<name>.mat`, or a texture
+  set `Textures/<name>_albedo/_mask/_normal.png` (mask: R metallic, G occlusion, B height,
+  A smoothness).
+- Lighting: with Bakery installed, `LampBake.RunBakery(4096,32,64,1.55f,0,5)` bakes each lamp and the
+  daylight in one go; without it `LampBake.Run(texels, 2048, samples)` bakes the lamps with Unity. Poll
+  `LampBake.Status`, then `blender -b --factory-startup -P blender/pack_lamps.py`, `LampBake.Link(1.6f)`,
+  `LampBake.Probes(1.6f)`. `DayMap.Keep()` stores the daylight as plain files that show without Bakery, and
+  `LampBake.CleanBakery()` takes Bakery's objects out of the scene before a commit.
+- Two surfaces in the same plane flicker in a headset. Keep a decal at least a millimetre off what it sits on.
+- A Blender step runs as one block: if it fails halfway, look before the next one.

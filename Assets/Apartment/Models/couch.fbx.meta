@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5172554627337ff43943424102b98950
+guid: 92a330336eeb7574f8395a6d055d4982
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,8 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: couch
-    second: {fileID: 2100000, guid: 8bd533167ba24994b894eea3d3edd9ab, type: 2}
+      name: couch_green
+    second: {fileID: 2100000, guid: 0efca1874021b584cbc5170184fa8d4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dining_wood
+    second: {fileID: 2100000, guid: fa84e4d8bee491f44a49bcf902a07567, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +58,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -67,7 +72,7 @@ ModelImporter:
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
-    secondaryUVHardAngle: 70
+    secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 20
     secondaryUVMinObjectScale: 1

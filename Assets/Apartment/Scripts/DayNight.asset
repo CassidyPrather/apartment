@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: DayNight
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 523acc2b5502efd4a88e9c1b26921974,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 3edcb73aca9e9cb478f9c5ad9da7955f,
     type: 2}
   udonAssembly: 
   assemblyError: 

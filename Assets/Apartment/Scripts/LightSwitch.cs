@@ -18,6 +18,9 @@ public class LightSwitch : UdonSharpBehaviour
     public Quaternion offRotation = Quaternion.Euler(12f, 0f, 0f);    // ...and when off
     public float fadeSeconds = 0.25f;
 
+    public LampMaps lampMaps;              // the baked light this lamp gives static surfaces
+    public int lamp;                       // its place there
+
     [UdonSynced] public bool isOn;
 
     float weight;
@@ -85,5 +88,6 @@ public class LightSwitch : UdonSharpBehaviour
     {
         for (int i = 0; i < lights.Length; i++)
             if (lights[i] != null) lights[i].SetIntensity(fullIntensity[i] * weight);
+        if (lampMaps != null) lampMaps.SetWeight(lamp, weight);
     }
 }

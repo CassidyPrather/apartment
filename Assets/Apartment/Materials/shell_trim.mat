@@ -296,12 +296,12 @@ Material:
     - _MipMapScale: 0.25
     - _MonoTint: 0
     - _NormalStrength: 1
-    - _OcclusionChannel: 0
+    - _OcclusionChannel: 1
     - _OcclusionStrength: 1
     - _OpaqueLights: 1
     - _PackedHeight: 0
     - _PackedMetallicStrength: 1
-    - _PackedOcclusionStrength: 0
+    - _PackedOcclusionStrength: 1
     - _PackedRoughnessStrength: 1
     - _PrimarySampleMode: 0
     - _PrimaryWorkflow: 1
