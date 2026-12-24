@@ -72,7 +72,7 @@ public static partial class LampBake
     // By name, not by the field: a script reload forgets the field, and a left-over rig would light the next lamp too.
     static void ClearRigs()
     {
-        foreach (var t in Resources.FindObjectsOfTypeAll<Transform>().Where(t => t.name == "lamp_bake_rig" && t.gameObject.scene.IsValid()).ToArray())
+        foreach (var t in Object.FindObjectsOfType<Transform>(true).Where(t => t.name == "lamp_bake_rig" && t.gameObject.scene.IsValid()).ToArray())
             if (t) Object.DestroyImmediate(t.gameObject);
     }
 
@@ -121,7 +121,7 @@ public static partial class LampBake
 
     static void Daylight()
     {
-        foreach (var l in Resources.FindObjectsOfTypeAll<Light>().Where(l => l.gameObject.scene == Live.Root.gameObject.scene && l.transform.root != rig.transform))
+        foreach (var l in Object.FindObjectsOfType<Light>(true).Where(l => l.gameObject.scene == Live.Root.gameObject.scene && l.transform.root != rig.transform))
         {
             var go = new GameObject(l.name);
             go.transform.SetParent(rig.transform);
@@ -168,7 +168,7 @@ public static partial class LampBake
     // A lid over the whole flat while it bakes: the walls run up past the ceiling and the sun drew a bright line along the join.
     static void Roof(bool on)
     {
-        foreach (var t in Resources.FindObjectsOfTypeAll<Transform>().Where(t => t.name == "lamp_bake_roof" && t.gameObject.scene.IsValid()).ToArray())
+        foreach (var t in Object.FindObjectsOfType<Transform>(true).Where(t => t.name == "lamp_bake_roof" && t.gameObject.scene.IsValid()).ToArray())
             if (t) Object.DestroyImmediate(t.gameObject);
         if (!on) return;
         var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -212,7 +212,7 @@ public static partial class LampBake
     {
         int n = 0;
         foreach (var c in Object.FindObjectsOfType<BakeryLightmapGroupSelector>(true)) { Object.DestroyImmediate(c); n++; }
-        foreach (var c in Resources.FindObjectsOfTypeAll<ftLightmapsStorage>().Where(c => c.gameObject.scene.IsValid()).ToArray()) { Object.DestroyImmediate(c.gameObject); n++; }
+        foreach (var c in Object.FindObjectsOfType<ftLightmapsStorage>(true).Where(c => c.gameObject.scene.IsValid()).ToArray()) { Object.DestroyImmediate(c.gameObject); n++; }
         EditorSceneManager.MarkSceneDirty(Live.Root.gameObject.scene);
         return $"{n} Bakery objects removed";
     }

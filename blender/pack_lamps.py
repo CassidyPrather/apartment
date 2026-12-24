@@ -52,10 +52,24 @@ assert len(set(lay)) == 1, "the passes were packed differently"
 assert not os.path.exists(os.path.join(SRC, "0_1.exr")), "more than one lightmap; raise the size"
 a = np.stack([load(passes(i)[0]) for i in range(5)])
 a = np.maximum(np.nan_to_num(a), 0)
-a *= np.array([1, 1, .5, .35, .85], np.float32)[:, None, None, None]      # judged against the photos: hall and bath are small rooms and burnt out
+# The denoiser tints narrow strips of the map pink and green, so that axis is pulled most of the way
+# back to the lamp's own middle. The warm to cool one, which real bounce light moves along, is left alone.
+for i in range(5):
+    q = np.log(np.maximum(a[i], 1e-6))
+    gm = q[..., 1] - .5 * (q[..., 0] + q[..., 2])
+    off = (gm - np.median(gm[a[i].max(-1) > .05])) * .8
+    a[i] *= np.exp(np.clip(np.stack([off, -off, off], -1) * .5, -.4, .4))
+# Colour and strength judged against the photos: the living room and kitchen lamps are warmer than the
+# others, hall and bath are small rooms and burnt out.
+a *= np.array([(1.06, .99, .88), (1.06, .99, .88), (.5, .5, .5), (.29, .29, .29), (1, 1, 1)], np.float32)[:, None, None]
 total = a.sum(0)
 lum = a @ np.array([.2126, .7152, .0722], np.float32)
 share = lum / np.maximum(lum.sum(0), 1e-6)
+# Roll the brightest spots off the way the phone's camera does: above .55 on screen the wall nears white slowly
+# instead of clipping to a flat patch around each lamp. SHOW is the strength the scene shows the map at.
+SHOW, KNEE, TOP = 1.6, .55, 1.25
+x = np.maximum(total @ np.array([.2126, .7152, .0722], np.float32), 1e-6) * SHOW
+total *= (np.where(x > KNEE, KNEE + (TOP - KNEE) * (1 - np.exp(-(x - KNEE) / (TOP - KNEE))), x) / x)[..., None]
 os.makedirs(OUT, exist_ok=True)
 one = np.ones(total.shape[:2] + (1,), np.float32)
 store(os.path.join(OUT, "lamp_light.exr"), np.concatenate([total, one], -1), "OPEN_EXR")

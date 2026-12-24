@@ -11,6 +11,7 @@ VRChat/Unity linking exception: [LICENSE_ADDENDUM](LICENSE_ADDENDUM).
 | `Packages/red.sim.lightvolumes/` (VPM dependency, not in git) | VRC Light Volumes 3.0: the baked volumes that light avatars and moving parts, the switchable lamps, night mode. <https://github.com/REDSIM/VRCLightVolumes> | REDSIM | MIT |
 | `Packages/at.pimaker.ltcgi/` (VPM dependency, not in git), `Assets/_pi_/`, `Assets/Gizmos/LTCGI_Screen_Gizmo.png`, `Assets/LTCGI-Generated/` | LTCGI 1.7.3: the TV's realtime area light. `Assets/_pi_/` holds the files LTCGI copies out of its package (its USharpVideo adapter and include shim), unmodified; `Assets/LTCGI-Generated/` is its generated data. Credited in-world on the utilities card. <https://github.com/PiMaker/ltcgi> | _pi_ (PiMaker) | MIT |
 | `Assets/Apartment/Audio/Doors/` | Door sounds `doorOpen_1/2.ogg`, `doorClose_1-4.ogg` from Kenney's RPG Audio pack, unmodified. <https://kenney.nl/assets/rpg-audio> | Kenney (kenney.nl) | CC0 1.0 |
+| `shell_wall`, `shell_vinyl`, `shell_carpet` normal and mask textures | Bumps, shine and shading estimated by Comfy Tatami (a machine-learning material estimator) from the apartment's own scan photos, then cleaned up by script. <https://comfy.org/comfy-tatami/> | This project | Same as this repository |
 
 ## Parody Brand Ledger
 
