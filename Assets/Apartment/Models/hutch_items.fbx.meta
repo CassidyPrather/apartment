@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: clear_glass
+    second: {fileID: 2100000, guid: 5fdfcec5099f79e42a919ae19d3082fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: games
     second: {fileID: 2100000, guid: 26aa11a28079d354e96553bd712cd82c, type: 2}
   - first:
@@ -19,6 +24,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: games_tops
     second: {fileID: 2100000, guid: c8d1abe1f147b23479c237e9821e145d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: keepsakes
+    second: {fileID: 2100000, guid: 5f94ab3424303924ba24a9f4a9984919, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

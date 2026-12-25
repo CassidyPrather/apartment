@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: shelf_kit
     second: {fileID: 2100000, guid: d6ed17d51ebb3984e81472a7effa3d27, type: 2}
   - first:
@@ -14,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: terry_white
     second: {fileID: 2100000, guid: 48ba009ceb39efa4cbe688c77a458a36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vinyl_clear
+    second: {fileID: 2100000, guid: f75d4cd6b4802d84b9a5a52ead0f6e91, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

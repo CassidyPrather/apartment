@@ -39,7 +39,7 @@ names before inventing new ones. Real brands are never recorded here.
 | Lathertron | `shower_caddy` | Gold droplet with bubbles; brown serif lowercase wordmark. |
 | Limeyish | `dining_clutter` | A half lime slice beside a white lowercase wordmark on a green panel, over speckled white. |
 | loafington, Beans? probably, veg probably | `counter_corner`, `kitchen_clutter` | Bread and food labels |
-| (no parody: the real prints, posters, keychains and canvas, `bedroom_art`, `hall_canvas`, `pictures` and `mouse_pad` albedo textures, are photo-derived and stay out of git) | `bedroom_wall_art`, `entry_art`, `room_bits`, `desk` | Blank on a fresh clone |
+| (no parody: the real prints, posters, keychains, canvas, city map, mix tape label and vase and bowl prints, `bedroom_art`, `hall_canvas`, `pictures`, `mouse_pad` and `keepsakes` albedo textures, are photo-derived and stay out of git) | `bedroom_wall_art`, `entry_art`, `room_bits`, `desk`, `tv_wall`, `hutch_items` | Blank on a fresh clone |
 | Mister Sippy, Brewed Filters, Hot-ish | `kitchen_clutter`, `counter_coffee` | Coffee maker and coffee things |
 | Noodle Goblin, Crunchums, tidypod, Hoopla, moo | `bedroom_corner` | Boxes on the bedroom floor |
 | Paperling | `tv_wall` | Printer paper box |
@@ -50,9 +50,9 @@ names before inventing new ones. Real brands are never recorded here.
 | Sardeen Machine | `dining_clutter` | A white fish with a red eye and a red rounded wordmark on a yellow band. |
 | Slatherby | `bath_counter_items` | Navy oval, white droplet, italic serif wordmark. |
 | Oweezap, Clicksy | `couch_items` | Pain gel box and a TV remote |
-| comfi | `sneakers` | Shoe label |
+| comfi | `sneakers`, `bedroom_shoes` | Shoe labels, with a double chevron as the side mark |
 | Smudgebuster, Scrubtastic, Mist Opportunity, Gunk-B-Gone | `bath_counter_items`, `linen_shelf_1` | Wipes and sprays |
-| Snowstopper | `shower_caddy` | Teal disc with a white six-armed flake struck by a bar; navy condensed caps. |
+| Snowstopper | `shower_caddy` | A worried white snowflake over a teal band; navy wordmark. |
 | Soakington, Napsody, Zippo-Loppo | `kitchen_clutter` | Paper towels, napkins and bags on the fridge |
 | Sprig & Twig | `shower_caddy` | Line-drawn five-leaf sprig; italic serif. |
 | Sunny | `tv_wall` | Cardboard game box |

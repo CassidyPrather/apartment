@@ -60,8 +60,8 @@ for i in range(5):
     off = (gm - np.median(gm[a[i].max(-1) > .05])) * .8
     a[i] *= np.exp(np.clip(np.stack([off, -off, off], -1) * .5, -.4, .4))
 # Colour and strength judged against the photos: the living room and kitchen lamps are warmer than the
-# others, hall and bath are small rooms and burnt out.
-a *= np.array([(1.06, .99, .88), (1.06, .99, .88), (.5, .5, .5), (.29, .29, .29), (1, 1, 1)], np.float32)[:, None, None]
+# others, hall and bath are small rooms and burnt out, and the bedroom lamp burnt its wall white.
+a *= np.array([(1.06, .99, .88), (1.06, .99, .88), (.5, .5, .5), (.29, .29, .29), (.72, .72, .72)], np.float32)[:, None, None]
 total = a.sum(0)
 lum = a @ np.array([.2126, .7152, .0722], np.float32)
 share = lum / np.maximum(lum.sum(0), 1e-6)

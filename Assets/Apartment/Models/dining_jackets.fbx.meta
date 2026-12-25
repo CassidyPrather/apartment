@@ -22,6 +22,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: jacket_print
+    second: {fileID: 2100000, guid: 831dc2f3d0b2beb4785471115cf881dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: lining_black
     second: {fileID: 2100000, guid: cbe0d649b4f145a488fbf196c83487f5, type: 2}
   - first:
