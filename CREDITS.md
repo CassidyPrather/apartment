@@ -59,5 +59,11 @@ names before inventing new ones. Real brands are never recorded here.
 | Swishco | `bath_counter_items` | Teal wave under a rounded lowercase wordmark. |
 | tumblewump | `washer_dryer` | Control strip wordmark |
 | Vaguely State University | `entry_art` | The framed diploma, with nobody's name on it |
+| Snack Patrol, Nap Hotline, SnoozeWorks | `fridge`, `kitchen_clutter` | Fridge magnets and a joke sticker |
+| Drip Skirts, Caffeine Filters Basket Cases, Cling & Sulk | `kitchen_clutter`, `counter_coffee` | Coffee filters and plastic wrap |
+| Red-ish Pepper, Napcore i0, How to Fold a Fitted Sheet (Volume Nine) | `dining_clutter` | Spice jar, a computer sticker and a book |
+| Weekly Nap Comics | `tv_wall` | Comic by the TV |
+| Sleepy Ocean, Sea of Snacks, Naperica | `dresser` | Names on the globe |
+| napforce | `desk` | Graphics card in the computer |
 | verve, Dangly | `room_bits`, `cable_box` | Small tags and labels |
 | Wallaboo | `bath_counter_items` | Cream circle, purple swoosh, serif wordmark. |

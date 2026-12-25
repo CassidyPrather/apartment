@@ -257,7 +257,7 @@ void GetIndirectLighting(v2f i, InputData id, float3 viewDir, inout float3 indir
                 }
             #endif
             
-            indirectCol = ApartmentLamps(i.lightmapUV.xy, ApartmentNightDim(indirectCol), id.normal, viewDir, lerp(.04, id.baseColor, id.metallic), id.roughness);   // apartment: night dims the daylight bake, then the lamps add theirs
+            indirectCol = ApartmentLamps(i.lightmapUV.xy, ApartmentNightDim(indirectCol), id.normal, viewDir, lerp(.04, id.baseColor, id.metallic), id.roughness, i.worldPos, normalize(i.normal));   // apartment: night dims the daylight bake, then the lamps add theirs
 
             [branch]
             if (_Udon_LampsBaked <= 0 && _UdonLightVolumeEnabled == 1 && _AdditiveLightVolumesToggle == 1 && _LightVolumesToggle == 1){

@@ -51,10 +51,45 @@ public static partial class LampBake
     static readonly (string name, Bulb[] bulbs)[] Lamps =
     {
         ("dining_table_light", Bar()),
-        ("dining_door_light", new[] { new Bulb(38f, 155f, 101f, 2.6f, .12f, -1, 178f) }),
-        ("hall_light", new[] { new Bulb(229f, 183.5f, 101f, 1.3f, .12f, -1, 178f) }),
+        ("dining_door_light", new[] { new Bulb(38f, 155f, 101f, 2.6f, .12f, -1, 178f), new Bulb(38f, 155f, 101.5f, .05f, .1f) }),
+        ("hall_light", new[] { new Bulb(229f, 183.5f, 101f, 1.3f, .12f, -1, 178f), new Bulb(229f, 183.5f, 101.5f, .025f, .1f) }),
         ("bath_light", new[] { new Bulb(179f, 214.1f, 79.6f, .5f, .05f), new Bulb(179f, 222.66f, 79.6f, .5f, .05f), new Bulb(179f, 231.22f, 79.6f, .5f, .05f), new Bulb(179f, 239.78f, 79.6f, .5f, .05f), new Bulb(219.2f, 248.8f, 106.2f, .65f, .06f, -1, 150f), new Bulb(225.6f, 248.8f, 106.2f, .65f, .06f, -1, 150f) }),
         ("bedroom_lamp", new[] { new Bulb(261.5f, 40.1f, 73f, 3.2f, .12f, 1, 150f), new Bulb(261.5f, 40.1f, 70f, .5f, .12f) }),
+    };
+
+    // Where the bulbs' highlights come from: world position and brightness, then which lamp
+    // (one-hot, all zero = the fifth). The shader's array holds 13.
+    static readonly Vector4[] Spots =
+    {
+        new Vector4(-1.4513f,3.0427f,-7.1201f,0.35f),
+        new Vector4(-1.6602f,3.0911f,-6.9777f,0.6f),
+        new Vector4(-1.9733f,3.0952f,-7.0126f,0.6f),
+        new Vector4(-2.2547f,3.0307f,-7.1785f,0.6f),
+        new Vector4(-2.5686f,3.072f,-7.1406f,0.6f),
+        new Vector4(-2.8098f,3.0385f,-7.2035f,0.6f),
+        new Vector4(-1.1582f,3.1547f,-4.7244f,3.6f),
+        new Vector4(-6.9799f,3.1547f,-5.5931f,1.4f),
+        new Vector4(-5.4559f,2.4262f,-6.5258f,0.55f),
+        new Vector4(-5.4559f,2.4262f,-6.7867f,0.55f),
+        new Vector4(-5.4559f,2.4262f,-7.0476f,0.55f),
+        new Vector4(-5.4559f,2.4262f,-7.3085f,0.55f),
+        new Vector4(-7.9705f,2.225f,-1.2222f,2.2f),
+    };
+    static readonly Vector4[] SpotLamps =
+    {
+        new Vector4(1f,0f,0f,0f),
+        new Vector4(1f,0f,0f,0f),
+        new Vector4(1f,0f,0f,0f),
+        new Vector4(1f,0f,0f,0f),
+        new Vector4(1f,0f,0f,0f),
+        new Vector4(1f,0f,0f,0f),
+        new Vector4(0f,1f,0f,0f),
+        new Vector4(0f,0f,1f,0f),
+        new Vector4(0f,0f,0f,1f),
+        new Vector4(0f,0f,0f,1f),
+        new Vector4(0f,0f,0f,1f),
+        new Vector4(0f,0f,0f,1f),
+        new Vector4(0f,0f,0f,0f),
     };
 
     static int at = -1;
@@ -231,6 +266,7 @@ public static partial class LampBake
         maps.share = Import("lamp_share.png", TextureImporterFormat.BC7);
         maps.direction = Import("lamp_dir.png", TextureImporterFormat.BC7);
         maps.strength = strength;
+        maps.spots = Spots; maps.spotLamps = SpotLamps;
         UdonSharpEditor.UdonSharpEditorUtility.CopyProxyToUdon(maps);
         int n = 0;
         foreach (var s in Object.FindObjectsOfType<LightSwitch>())
@@ -266,6 +302,8 @@ public static partial class LampBake
         Shader.SetGlobalTexture("_Udon_LampShare", maps.share);
         Shader.SetGlobalTexture("_Udon_LampDir", maps.direction);
         Shader.SetGlobalFloat("_Udon_LampsBaked", strength);
+        Shader.SetGlobalVectorArray("_Udon_LampSpots", Spots);
+        Shader.SetGlobalVectorArray("_Udon_LampSpotInfo", SpotLamps);
         Shader.SetGlobalVector("_Udon_LampWeights", Vector4.one * w);
         Shader.SetGlobalFloat("_Udon_LampWeight5", w);
         Shader.SetGlobalFloat("_Udon_ApartmentNight", night ? 1f : 0f);

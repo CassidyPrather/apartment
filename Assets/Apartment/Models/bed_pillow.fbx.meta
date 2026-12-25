@@ -22,6 +22,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: sateen_grey
     second: {fileID: 2100000, guid: d7e91680a22e4014eb557973d1f03555, type: 2}
   materials:

@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: clear_film
+    second: {fileID: 2100000, guid: 3c83a1c1cb7a0d342b854f4ee77d5a8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: props
     second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   - first:

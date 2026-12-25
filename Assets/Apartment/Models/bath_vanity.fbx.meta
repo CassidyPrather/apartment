@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: dresser_oak
+    second: {fileID: 2100000, guid: f19b98f308e7ddc4da8ec27c09909c07, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: kitchen_oak
     second: {fileID: 2100000, guid: 6eef54b027ad9a54b9f96e90dcdf1866, type: 2}
   - first:

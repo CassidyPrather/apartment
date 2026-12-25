@@ -13,6 +13,8 @@ public class LampMaps : UdonSharpBehaviour
     public Texture direction;              // where it mostly comes from
     public float strength = 1f;            // exposure of the lamp light
     public float[] weights = new float[5];
+    public Vector4[] spots;                // each glowing bulb: world position, brightness (13, as in the shader)
+    public Vector4[] spotLamps;            // which lamp it belongs to
 
     int weightsId, weight5Id;
     bool ready;
@@ -29,6 +31,11 @@ public class LampMaps : UdonSharpBehaviour
         VRCShader.SetGlobalTexture(VRCShader.PropertyToID("_Udon_LampShare"), share);
         VRCShader.SetGlobalTexture(VRCShader.PropertyToID("_Udon_LampDir"), direction);
         VRCShader.SetGlobalFloat(VRCShader.PropertyToID("_Udon_LampsBaked"), strength);
+        if (spots != null && spots.Length > 0)
+        {
+            VRCShader.SetGlobalVectorArray(VRCShader.PropertyToID("_Udon_LampSpots"), spots);
+            VRCShader.SetGlobalVectorArray(VRCShader.PropertyToID("_Udon_LampSpotInfo"), spotLamps);
+        }
         Push();
     }
 

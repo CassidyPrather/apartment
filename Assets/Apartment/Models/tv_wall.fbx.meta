@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: clear_film
+    second: {fileID: 2100000, guid: 3c83a1c1cb7a0d342b854f4ee77d5a8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: keepsakes
     second: {fileID: 2100000, guid: 5f94ab3424303924ba24a9f4a9984919, type: 2}
   - first:

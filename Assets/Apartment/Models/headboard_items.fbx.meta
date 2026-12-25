@@ -7,6 +7,21 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: fleece_maroon
+    second: {fileID: 2100000, guid: 435416348afbd404cb740de985a9b45b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: jersey_mauve
+    second: {fileID: 2100000, guid: b0b73cbe94abc5e439e5137d96cacf09, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lining_black
+    second: {fileID: 2100000, guid: cbe0d649b4f145a488fbf196c83487f5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: props
     second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   materials:

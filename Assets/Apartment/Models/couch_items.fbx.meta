@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: bean_tan
+    second: {fileID: 2100000, guid: 311e4232bf7cec04d84d438aec19c587, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: couch_items_decal
     second: {fileID: 2100000, guid: 444551a968f18ed4daedfaa6463dbe35, type: 2}
   - first:

@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: clear_film
+    second: {fileID: 2100000, guid: 3c83a1c1cb7a0d342b854f4ee77d5a8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: dining_clutter
     second: {fileID: 2100000, guid: 399cfd18475e6fa4888770fa8779a3c0, type: 2}
   - first:
@@ -19,6 +24,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: dining_clutter_decal
     second: {fileID: 2100000, guid: c3b1b5a5bcaf4ae4098137aa446d38b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: paper_quilt
+    second: {fileID: 2100000, guid: 16d2c045bd9c85f4d8451e02e7426930, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

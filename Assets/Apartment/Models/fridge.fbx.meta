@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: counter_kit
+    second: {fileID: 2100000, guid: 99823cf490ec7cd4ead3aa1af51405e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: fridge
     second: {fileID: 2100000, guid: d0d583f12cad650489af4a35399dbfee, type: 2}
   - first:
