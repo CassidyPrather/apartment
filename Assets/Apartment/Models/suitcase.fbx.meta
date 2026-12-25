@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: satchel
+    second: {fileID: 2100000, guid: 06b4ffc1f0985ef47a4b82115a29633f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: suitcase
     second: {fileID: 2100000, guid: 9ece506f7e9f95c429035baea37d178e, type: 2}
   materials:

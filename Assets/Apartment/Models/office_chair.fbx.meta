@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: coat_tan
+    second: {fileID: 2100000, guid: e610e6f978e391e4fa2cfea8cc7e6205, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: cushion_brown
     second: {fileID: 2100000, guid: b2f1dd1e5ad3b534c98e912b46177d02, type: 2}
   - first:

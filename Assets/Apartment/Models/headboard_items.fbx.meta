@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: black_nylon
+    second: {fileID: 2100000, guid: b9ab411f5447958428b909f43c92eb1b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: fleece_maroon
     second: {fileID: 2100000, guid: 435416348afbd404cb740de985a9b45b, type: 2}
   - first:
@@ -24,6 +29,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: props
     second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: shirt_pink
+    second: {fileID: 2100000, guid: 8d93d4aec9ca7c843bbc5e834cd07153, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

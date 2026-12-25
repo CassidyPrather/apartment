@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: canvas_rust
+    second: {fileID: 2100000, guid: 6f466a55dc6623647b742ad537025bd2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: cloth_canvas_rust
     second: {fileID: 2100000, guid: 14808f34e896a0e43a2cc6eb316f0de2, type: 2}
   - first:

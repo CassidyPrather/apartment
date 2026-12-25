@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: dish_towel
+    second: {fileID: 2100000, guid: a4fa135e2d0da9c4e9b216f9be59afe1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: kitchen_terry
     second: {fileID: 2100000, guid: d29d0babccaf1544ca56e08f72d33056, type: 2}
   - first:
