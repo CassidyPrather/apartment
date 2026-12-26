@@ -17,6 +17,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: suit_lid
+    second: {fileID: 2100000, guid: 38350a7d2ececf04c8ff5c05852596f6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: suit_lining
+    second: {fileID: 2100000, guid: e6ede062bd28f9e45813d90908970277, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: suitcase
     second: {fileID: 2100000, guid: 9ece506f7e9f95c429035baea37d178e, type: 2}
   materials:

@@ -22,6 +22,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: dining_wood
+    second: {fileID: 2100000, guid: fa84e4d8bee491f44a49bcf902a07567, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: down_nylon
     second: {fileID: 2100000, guid: f0a886d735fc1d048beeaa74c71e5834, type: 2}
   - first:
@@ -39,6 +44,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: props
     second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: seat_linen
+    second: {fileID: 2100000, guid: 45609b8c15890a346998b5f3c78f97a4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

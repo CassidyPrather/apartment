@@ -17,6 +17,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: kitchen_frame
+    second: {fileID: 2100000, guid: 6553697903088434885bbd06a43430bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: kitchen_oak
     second: {fileID: 2100000, guid: 6eef54b027ad9a54b9f96e90dcdf1866, type: 2}
   - first:

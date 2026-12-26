@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: vinyl_clear
     second: {fileID: 2100000, guid: f75d4cd6b4802d84b9a5a52ead0f6e91, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vinyl_frost
+    second: {fileID: 2100000, guid: 9026de08cb04bcd4cb1d19a6606c08bf, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
