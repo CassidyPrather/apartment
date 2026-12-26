@@ -43,7 +43,8 @@ public static partial class LampBake
             var knuckle = new Vector3(68f + Heads[i, 0], 235f + 2.3f * Mathf.Sin(Mathf.PI * Heads[i, 0] / 24f), 103.8f);
             float k = i == 0 ? .85f : 1f;
             b.Add(new Bulb(knuckle.x + aim.x * 5.4f, knuckle.y + aim.y * 5.4f, knuckle.z + aim.z * 5.4f, .01f * k, .04f));   // the frosted shade's own glow
-            b.Add(Bulb.Aimed(knuckle + aim * 5f, aim, 1.47f * k, .035f, 104f));                                                // its open mouth
+            b.Add(Bulb.Aimed(knuckle + aim * 5f, aim, .87f * k, .035f, 104f));                                                 // its open mouth
+            b.Add(Bulb.Aimed(knuckle + aim * 4f, Vector3.back, .42f * k, .05f, 178f));                                         // the glass sends about as much sideways: it lights the walls
         }
         return b.ToArray();
     }

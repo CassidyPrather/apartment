@@ -295,7 +295,7 @@ Material:
     - _MipMapRescaling: 1
     - _MipMapScale: 0.25
     - _MonoTint: 0
-    - _NormalStrength: 1
+    - _NormalStrength: 0.4
     - _OcclusionChannel: 1
     - _OcclusionStrength: 1
     - _OpaqueLights: 1
