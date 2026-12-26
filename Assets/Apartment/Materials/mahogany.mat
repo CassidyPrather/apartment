@@ -329,7 +329,7 @@ Material:
     - _RainThreshold: 0.01
     - _RainThresholdSize: 0.01
     - _RealtimeSpecularOcclusionStrength: 0
-    - _ReflectionStrength: 1
+    - _ReflectionStrength: 0.55
     - _ReflectionsToggle: 1
     - _RippleDensity: 0.3
     - _RippleHorizonAdjustment: 0

@@ -12,7 +12,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _ALPHAPREMULTIPLY_ON
+  - _ALPHATEST_ON
   - _REFLECTIONS_ON
   - _SPECULAR_HIGHLIGHTS_ON
   - _WORKFLOW_PACKED_ON
@@ -20,9 +20,9 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: 3000
+  m_CustomRenderQueue: 2450
   stringTagMap:
-    RenderType: Transparent
+    RenderType: TransparentCutout
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
@@ -201,7 +201,7 @@ Material:
     - _AlphaMaskChannel: 0
     - _AlphaMaskOpacity: 1
     - _AlphaSource: 0
-    - _AlphaToMask: 0
+    - _AlphaToMask: 1
     - _ApplyHeightOffset: 0
     - _AreaLitOcclusionUVSet: 0
     - _AreaLitRoughnessMultiplier: 1
@@ -218,7 +218,7 @@ Material:
     - _BakeryLMSpecStrength: 1
     - _BakeryMode: 0
     - _BicubicSampling: 1
-    - _BlendMode: 3
+    - _BlendMode: 1
     - _Brightness: 1
     - _BrightnessDet: 1
     - _BrightnessEmiss: 1
@@ -230,7 +230,7 @@ Material:
     - _ContrastEmiss: 1
     - _ContrastPost: 1
     - _Culling: 0
-    - _Cutoff: 0.5
+    - _Cutoff: 0.2
     - _DetailMainTexBlend: 2
     - _DetailMainTexStrength: 1
     - _DetailMaskChannel: 0
@@ -250,7 +250,7 @@ Material:
     - _DetailRoughnessStrength: 1
     - _DetailSampleMode: 0
     - _DetailWorkflow: 0
-    - _DstBlend: 10
+    - _DstBlend: 0
     - _DynamicDroplets: 0.5
     - _EmissionMaskChannel: 0
     - _EmissionPulseSpeed: 1
@@ -423,9 +423,9 @@ Material:
     - _WindToggle: 0
     - _WrappingFactor: 0.01
     - _ZTest: 4
-    - _ZWrite: 0
+    - _ZWrite: 1
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 0.995}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DetailColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _LTCGI_DiffuseColor: {r: 1, g: 1, b: 1, a: 1}
