@@ -7,8 +7,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: enamel_white
+    second: {fileID: 2100000, guid: 2b6fd783e41f1274e8f4e5a211e4c669, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: microwave
     second: {fileID: 2100000, guid: 4be8f191e5b6c1242ad8ed1cc317ca8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: microwave_decal
+    second: {fileID: 2100000, guid: 347289d98535efa4381f418e955b6908, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +68,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

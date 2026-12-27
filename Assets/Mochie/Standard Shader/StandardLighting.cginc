@@ -5,9 +5,9 @@ void ApplyLighting(inout InputData id, LightingData ld){
     id.diffuse.rgb *= ld.lightCol;
     id.diffuse.rgb += ld.ltcgiDiffuse;
     id.diffuse.rgb += ld.areaLitDiffuse;
-    id.diffuse.rgb += ApartmentNightDim(ld.reflectionCol);   // apartment: baked probes dim at night
+    id.diffuse.rgb += ApartmentReflectionDim(ld.reflectionCol, ld.lightCol);   // apartment: baked probes dim at night
     id.diffuse.rgb += ld.specHighlightCol;
-    id.diffuse.rgb += ApartmentNightDim(ld.lmSpec);
+    id.diffuse.rgb += ApartmentNightDim(ld.lmSpec) + apartmentSpec;
     id.diffuse.rgb += ld.lightVolumeSpecularity;
     id.diffuse.rgb += ld.subsurfaceCol;
     id.diffuse.rgb += id.emission.rgb;
@@ -257,10 +257,10 @@ void GetIndirectLighting(v2f i, InputData id, float3 viewDir, inout float3 indir
                 }
             #endif
             
-            indirectCol = ApartmentNightDim(indirectCol);   // apartment: night dims the baked light only
+            indirectCol = ApartmentLamps(i.lightmapUV.xy, ApartmentNightDim(indirectCol), id.normal, viewDir, lerp(.04, id.baseColor, id.metallic), id.roughness, i.worldPos, normalize(i.normal));   // apartment: night dims the daylight bake, then the lamps add theirs
 
             [branch]
-            if (_UdonLightVolumeEnabled == 1 && _AdditiveLightVolumesToggle == 1 && _LightVolumesToggle == 1){
+            if (_Udon_LampsBaked <= 0 && _UdonLightVolumeEnabled == 1 && _AdditiveLightVolumesToggle == 1 && _LightVolumesToggle == 1){
                 LightVolumeAdditiveSHSpecular(i.worldPos, lightVolumeL0, lightVolumeL1r, lightVolumeL1g, lightVolumeL1b, lvSpec, id.baseColor, 1-id.roughness, id.metallic, id.normal, viewDir, i.normal*_LightVolumeBias, 1);
                 indirectCol += LightVolumeEvaluate(id.normal, lightVolumeL0, lightVolumeL1r, lightVolumeL1g, lightVolumeL1b) * _AdditiveLightVolumeStrength;
             }

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 2734da7c8ff601140ae45a115ae065cd
+guid: b0688c7fe1cf1c24985a60f96285312d
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,8 +7,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: desk
-    second: {fileID: 2100000, guid: 706d8e83b9d571f4e9851fdefadf1a99, type: 2}
+      name: desk_kit
+    second: {fileID: 2100000, guid: 8466ae28fc34a29488c9cc77dff779dd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mahogany
+    second: {fileID: 2100000, guid: 443c258c132c1cf4ebda5a27d24523bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mouse_pad
+    second: {fileID: 2100000, guid: 7d4c1dd41a3453d44901457acce1650c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +68,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -67,7 +82,7 @@ ModelImporter:
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
-    secondaryUVHardAngle: 70
+    secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 20
     secondaryUVMinObjectScale: 1

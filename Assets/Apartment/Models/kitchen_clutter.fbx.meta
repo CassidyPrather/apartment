@@ -7,6 +7,26 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: bamboo
+    second: {fileID: 2100000, guid: 9ded417324d48ce498d5eabcb7cd9318, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bread_crust
+    second: {fileID: 2100000, guid: 0b710218718abef4a86c03892d4700c5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: clear_film
+    second: {fileID: 2100000, guid: 3c83a1c1cb7a0d342b854f4ee77d5a8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: counter_kit
+    second: {fileID: 2100000, guid: 99823cf490ec7cd4ead3aa1af51405e1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: kitchen_clutter
     second: {fileID: 2100000, guid: d37473f596484af488c8480b3686855f, type: 2}
   - first:
@@ -14,6 +34,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: kitchen_clutter_clear
     second: {fileID: 2100000, guid: e2bff5e9d7f125d4ba9b2b8872da7440, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: kitchen_clutter_decal
+    second: {fileID: 2100000, guid: 27d2b4ee7e28d7145b07b41de9515ee2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: onion_net
+    second: {fileID: 2100000, guid: 7161d7e46bd2f9247a8185e714aa08b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -58,7 +93,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1

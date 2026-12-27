@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: SlidingDoor
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: a7e1c60ee8bd37744a956a007cc6f8c7,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: b7570e1f18d1f144cbaa4216f1902afc,
     type: 2}
   udonAssembly: 
   assemblyError: 

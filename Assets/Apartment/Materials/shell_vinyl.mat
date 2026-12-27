@@ -12,7 +12,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - LTCGI
+  - _NORMALMAP_ON
   - _REFLECTIONS_ON
   - _SPECULAR_HIGHLIGHTS_ON
   - _WORKFLOW_PACKED_ON
@@ -129,7 +129,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 762bfcfa63659454c84108ea3d84886c, type: 3}
-        m_Scale: {x: 1, y: 1}
+        m_Scale: {x: 0.5, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicMap:
         m_Texture: {fileID: 0}
@@ -140,7 +140,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: a5759be2936c0864593869eef5de3375, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -277,10 +277,10 @@ Material:
     - _HuePost: 0
     - _IgnoreRealtimeGI: 0
     - _IndirectSpecularOcclusionStrength: 0.2
-    - _LTCGI: 1
+    - _LTCGI: 0
     - _LTCGIRoughness: 1
     - _LTCGISpecularOcclusion: 0
-    - _LTCGIStrength: 4
+    - _LTCGIStrength: 1
     - _LightVolumeBias: 0.25
     - _LightVolumeSpecularity: 0
     - _LightVolumeSpecularityStrength: 1
@@ -296,12 +296,12 @@ Material:
     - _MipMapScale: 0.25
     - _MonoTint: 0
     - _NormalStrength: 1
-    - _OcclusionChannel: 0
+    - _OcclusionChannel: 1
     - _OcclusionStrength: 1
     - _OpaqueLights: 1
     - _PackedHeight: 0
     - _PackedMetallicStrength: 1
-    - _PackedOcclusionStrength: 0
+    - _PackedOcclusionStrength: 1
     - _PackedRoughnessStrength: 1
     - _PrimarySampleMode: 0
     - _PrimaryWorkflow: 1

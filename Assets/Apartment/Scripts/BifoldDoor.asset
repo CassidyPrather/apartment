@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: BifoldDoor
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: c35f5abd31bad5043b7a19fbb5bc1767,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: b2178d05e2eaed94c8e71f5fbb8aa728,
     type: 2}
   udonAssembly: 
   assemblyError: 

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: eaa0bd482087c824a815345ca073d0b2
+guid: 0da0ddbb8532f804ca9f508e3ad60faf
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,38 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: cabinet_hardware
-    second: {fileID: 2100000, guid: f0fa898ba0568334babefda33b2c0fe6, type: 2}
+      name: modem_mesh
+    second: {fileID: 2100000, guid: 15abc764e9ad8fc45b370e925c1bf174, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: cabinet_interior
-    second: {fileID: 2100000, guid: a147e9a69ad0c2444b48f00fa40d1a99, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: cabinet_paint
-    second: {fileID: 2100000, guid: 2df8f76b1a04d1f45a7a06bb4a4bbd8d, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: modem
-    second: {fileID: 2100000, guid: 386a4c45ace8f0c47a5a59aead7e8e48, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: router
-    second: {fileID: 2100000, guid: 86429e686e5f463479492626d8ea1925, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: vr_headset
-    second: {fileID: 2100000, guid: aa50126e72d407c439d08b5e821bf6c6, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: vr_headset_shell
-    second: {fileID: 2100000, guid: fb0ad17deaa5f3f4bb9248db2a240a4f, type: 2}
+      name: props
+    second: {fileID: 2100000, guid: f642e98fcced1b6488c1b56aa94afdfb, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -83,7 +58,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -97,7 +72,7 @@ ModelImporter:
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
-    secondaryUVHardAngle: 70
+    secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 20
     secondaryUVMinObjectScale: 1

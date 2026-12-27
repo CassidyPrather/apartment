@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: DoorSwing
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 5a3e56f2a856fc9478a479f02ca77e6c,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: 55a76316bca14144892783c9c8606ea1,
     type: 2}
   udonAssembly: 
   assemblyError: 

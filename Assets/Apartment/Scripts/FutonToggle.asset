@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c333ccfdd0cbdbc4ca30cef2dd6e6b9b, type: 3}
   m_Name: FutonToggle
   m_EditorClassIdentifier: 
-  serializedUdonProgramAsset: {fileID: 11400000, guid: 66625e7c40abd1d40ac06f0c92df6a1d,
+  serializedUdonProgramAsset: {fileID: 11400000, guid: b1466ad2140849f4c857b506ef8ff2ed,
     type: 2}
   udonAssembly: 
   assemblyError: 

@@ -22,9 +22,8 @@ right without having looked at it.
 - `Assets/Apartment/` — our content: `Models/` (FBX exports), `Textures/` (GIMP atlases),
   `Materials/`, `Prefabs/`, `Scripts/` (UdonSharp), `Editor/` (the `Apartment/...` setup
   menu items that rebuild materials, prefabs and test scenes from the exports), `Scenes/`.
-- `blender/lib/` — Python build scripts (run headless with `blender -b -P` or through the Blender MCP).
-- `blender/assets/` — committed `.blend` sources (LFS).
-- `blender/out/` — generated renders, contact sheets, QA JSON; gitignored and always regenerable.
+- `blender/apartment.blend` — the whole apartment, the source for every model (LFS), worked on live.
+- `blender/live.py` — the live loop: change a step, see it beside the scan photo, send a piece to Unity.
 - `Reference/` — floor plan estimates, measurements, apartment photos. Local-only and gitignored. See Privacy.
 - `Packages/com.vrchat.core.bootstrap/` — VRChat's resolver bootstrapper, vendored byte-for-byte. Don't touch.
 - `Packages/.gitignore` — allowlist inversion keeping resolver-installed packages out of git. Load-bearing.
@@ -104,12 +103,8 @@ Real products get parody brands. No real brand ever appears in the world.
 - Textures are made from scratch too, and the pixel work happens in GIMP 3 (logos
   are drawn as SVG in Inkscape and composited in GIMP; G'MIC is fine for filters).
   Keep the GIMP code in the repo so atlases can be regenerated.
-- Builds run headless: `blender -b` for models and `blender/lib/textures/gimp_headless.py`
-  for textures. Headless runs don't block each other, so objects are built in parallel
-  by separate agents, each owning its own files. The coordinator reviews each finished
-  object in the live Blender and GIMP through their MCPs (rebuild it there, open its
-  atlas) and assembles the rooms in the live Blender, so the work stays visible on
-  Cassidy's screen recordings.
+- Models are worked on live in `blender/apartment.blend`, one small step at a time, each step
+  looked at beside the scan photo (`.claude/skills/model-from-photos`). No build scripts.
 - Fill the apartment coarse-to-fine: block in every room's big pieces first (shell,
   doors, built-ins, large furniture and appliances), then lighting and an uploadable
   build, then smaller objects and detail. A walkable, complete apartment beats a few
@@ -151,18 +146,10 @@ click-to-toggle. Drawers use `Assets/Apartment/Scripts/SlidingDrawer.cs`; the gr
 handle's position comes from a `<part>_grab` marker empty exported with the model.
 Moving parts are not static and get colliders that move with them.
 
-### Source of Truth, Case by Case
+### Source of Truth
 
-Pick per object and record the choice in the object's script or `.blend`:
-
-- **Scripted** (`blender/lib/`): anything driven by measurements or repeated
-  structure, such as walls, floors, ceilings, door and window openings, trim, cabinets,
-  counters, and shelving. Dimensions live in one data file, so a corrected tape
-  measurement rebuilds everything downstream.
-- **Hand-built `.blend`** (`blender/assets/`, via the Blender MCP): organic or
-  one-off pieces where a script would fight the shape, such as upholstered furniture,
-  bedding, and plants.
-- When in doubt, start scripted. Converting a script to a hand-edited file is easy, and going the other way is not.
+`blender/apartment.blend`. Nothing is generated from a recipe, so a correction is made there,
+looked at, and sent to Unity as that one piece.
 
 ### Conventions
 
@@ -200,9 +187,8 @@ The world targets both PC and Quest (Android). Every change must work on both.
 
 Nothing that changes art or the scene is committed until Claude has looked at it.
 
-1. **Blender:** render the change from the fixed verification cameras
-   (defined in `blender/lib/`) into a contact sheet in `blender/out/`. Look at
-   it, and where it helps, compare it side by side with the reference photos.
+1. **Blender:** look after every step from the scan's own cameras, beside the photo
+   (`blender/live.py do`). The bar is photoreal: the two should be hard to tell apart.
    Photos are for comparison only and never go into outputs you plan to commit.
 2. **UVs:** render with a checker texture and look for stretching,
    seams in visible places, and inconsistent texel density.

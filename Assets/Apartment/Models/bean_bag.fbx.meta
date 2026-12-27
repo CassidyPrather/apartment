@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 74492cda8587db242b552aa354a315ed
+guid: 33b905dd3a0e5694b93c8df6c82ecc9f
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,8 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: bean_bag
-    second: {fileID: 2100000, guid: 068343f1fae11d247906a436de2682c5, type: 2}
+      name: bean_tan
+    second: {fileID: 2100000, guid: 311e4232bf7cec04d84d438aec19c587, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: suede_brown
+    second: {fileID: 2100000, guid: d9415bb4b6cd7e048a21ac613a5f4604, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -53,7 +58,7 @@ ModelImporter:
     nodeNameCollisionStrategy: 1
     fileIdsGeneration: 2
     swapUVChannels: 0
-    generateSecondaryUV: 1
+    generateSecondaryUV: 0
     useFileUnits: 1
     keepQuads: 0
     weldVertices: 1
@@ -67,7 +72,7 @@ ModelImporter:
     indexFormat: 0
     secondaryUVAngleDistortion: 8
     secondaryUVAreaDistortion: 15.000001
-    secondaryUVHardAngle: 70
+    secondaryUVHardAngle: 88
     secondaryUVMarginMethod: 1
     secondaryUVMinLightmapResolution: 20
     secondaryUVMinObjectScale: 1
