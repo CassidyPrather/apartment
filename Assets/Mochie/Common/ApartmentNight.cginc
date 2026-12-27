@@ -51,6 +51,7 @@ float3 ApartmentLamps(float2 uv, float3 baked, float3 n, float3 v, float3 f0, fl
     lit *= min(2.2, (dot(n, d) + .5) / max(.12, dir.a));
     // Gloss mirrors the bulbs themselves, from where they really hang. The lamp maps tell whether a bulb
     // reaches this spot: where much less of its light arrives than it would unhindered, it is hidden.
+#ifndef SHADER_API_MOBILE       // thirteen bulbs for each pixel is too much for Quest and phones
     [branch]
     if (rough < .85){
         float a = max(.03, rough * rough), nv = saturate(dot(n, v)) + .02;
@@ -80,6 +81,7 @@ float3 ApartmentLamps(float2 uv, float3 baked, float3 n, float3 v, float3 f0, fl
         float3 gl = sum * 2.5 * tint * f0;
         apartmentSpec = gl / (1 + .45 * max(gl.r, max(gl.g, gl.b)));      // rolls off, so a flat metal lid keeps its colour
     }
+#endif
     float3 col = baked + lit;
     // The probes are baked with every lamp on, so reflections follow how much of that is left.
     apartmentReflection = min(2, dot(col, float3(.2126, .7152, .0722)) / max(.02, dot(all, float3(.2126, .7152, .0722))));

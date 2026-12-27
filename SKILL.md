@@ -181,6 +181,9 @@ The world targets both PC and Quest (Android). Every change must work on both.
 - Yardstick: the filing cabinet set (cabinet, router, modem, headset, cable stubs)
   is about 11k triangles, 6 materials, and 8 MB of ASTC texture memory on Android.
   Masks and emission maps are capped at 512 px.
+- Quest and iPhone are built from the same scene. `Editor/PhoneBuild.cs` takes most of the triangles and the television's
+  light out while it builds; textures have sizes of their own there in their import settings. `Library/Simplified`
+  keeps the lighter meshes, so only the first build is slow.
 - The video player has to use a backend that works on Quest.
 
 ## Visual Verification

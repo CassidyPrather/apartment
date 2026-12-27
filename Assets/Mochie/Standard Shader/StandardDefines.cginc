@@ -7,9 +7,12 @@
 #include "../Common/Utilities.cginc"
 #include "../Common/Color.cginc"
 #include "../Common/Sampling.cginc"
-#include "Packages/red.sim.lightvolumes/Shaders/LightVolumes.cginc"   // apartment: the installed package (dev.20), not the bundled older copy
+#include "Packages/red.sim.lightvolumes/Shaders/LightVolumes.cginc"   // apartment: the installed package (3.0.1), not the bundled older copy
 #include "../Common/ApartmentNight.cginc"
 
+#ifdef SHADER_API_MOBILE
+    #undef LTCGI   // apartment: the television's light is too dear for Quest and phones
+#endif
 #define LTCGI_ENABLED defined(LTCGI)
 #define AREALIT_ENABLED defined(_AREALIT_ON)
 #define IS_OPAQUE !defined(_ALPHATEST_ON) && !defined(_ALPHABLEND_ON) && !defined(_ALPHAPREMULTIPLY_ON)
