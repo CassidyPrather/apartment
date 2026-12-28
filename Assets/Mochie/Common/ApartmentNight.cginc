@@ -78,7 +78,7 @@ float3 ApartmentLamps(float2 uv, float3 baked, float3 n, float3 v, float3 f0, fl
                 sum += min(8, on * e * nl * seen * wide * wide / (q * q) * vis * (1 + fr * 20 * (1 - rough)));
             }
         }
-        float3 gl = sum * 2.5 * tint * f0;
+        float3 gl = sum * 2.5 * tint * f0 * saturate((.85 - rough) * 8);      // cloth fades out of it instead of stopping at an edge
         apartmentSpec = gl / (1 + .45 * max(gl.r, max(gl.g, gl.b)));      // rolls off, so a flat metal lid keeps its colour
     }
 #endif

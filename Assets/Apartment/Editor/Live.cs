@@ -133,12 +133,16 @@ public static class Live
         var c = go.AddComponent<Camera>();
         c.enabled = false; c.nearClipPlane = .02f; c.allowHDR = true; c.useOcclusionCulling = false; c.fieldOfView = fovY; c.targetTexture = rt;
         go.transform.SetPositionAndRotation(Root.TransformPoint(V(p)), Quaternion.LookRotation(V(f), V(u)));
+        // Forward pictures taken by hand keep old (or no) reflection probes; one small deferred picture refreshes them.
+        var small = RenderTexture.GetTemporary(16, 16, 24);
+        c.targetTexture = small; c.renderingPath = RenderingPath.DeferredShading; c.Render();
+        c.targetTexture = rt; c.renderingPath = RenderingPath.Forward;
         c.Render();
         RenderTexture.active = rt;
         var t = new Texture2D(w, h, TextureFormat.RGB24, false);
         t.ReadPixels(new Rect(0, 0, w, h), 0, 0); t.Apply();
         File.WriteAllBytes(file, t.EncodeToPNG());
-        RenderTexture.active = null;
+        RenderTexture.active = null; RenderTexture.ReleaseTemporary(small);
         Object.DestroyImmediate(t); Object.DestroyImmediate(go); rt.Release();
     }
 
