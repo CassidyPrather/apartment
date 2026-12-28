@@ -114,7 +114,7 @@ public static partial class LampBake
                 l.projMode = BakeryPointLight.ftLightProjectionMode.Cone;
                 l.angle = b.angle; l.innerAngle = 55f;
             }
-            l.color = new Color(.955f, .99f, 1.03f);
+            l.color = Tint(b);
             l.intensity = b.power * gain;
             l.realisticFalloff = true; l.falloffMinRadius = .02f; l.cutoff = 20f;
             l.shadowSpread = b.radius; l.samples = last;

@@ -33,6 +33,9 @@ public static partial class LampBake
     // The heads of the ceiling light bar: x along the bar, tilt, compass way of the lean.
     static readonly float[,] Heads = { { -22.3f, 28, 115 }, { -13.2f, 58, 185 }, { -3.6f, 60, 175 }, { 5.6f, 14, 160 }, { 14.6f, 48, 150 }, { 22.6f, 24, 60 } };
 
+    // The two heat lamps burn orange, everything else near white.
+    static Color Tint(Bulb b) => b.p.y == 248.8f ? new Color(1.09f, .95f, .79f) : new Color(.955f, .99f, 1.03f);
+
     static Bulb[] Bar()
     {
         var b = new List<Bulb>();
@@ -54,7 +57,7 @@ public static partial class LampBake
         ("dining_table_light", Bar()),
         ("dining_door_light", new[] { new Bulb(38f, 155f, 101f, 2.6f, .12f, -1, 178f), new Bulb(38f, 155f, 101.5f, .05f, .1f) }),
         ("hall_light", new[] { new Bulb(229f, 183.5f, 101f, 1.3f, .12f, -1, 178f), new Bulb(229f, 183.5f, 101.5f, .025f, .1f) }),
-        ("bath_light", new[] { new Bulb(179f, 214.1f, 79.6f, .5f, .05f), new Bulb(179f, 222.66f, 79.6f, .5f, .05f), new Bulb(179f, 231.22f, 79.6f, .5f, .05f), new Bulb(179f, 239.78f, 79.6f, .5f, .05f), new Bulb(219.2f, 248.8f, 106.2f, .65f, .06f, -1, 150f), new Bulb(225.6f, 248.8f, 106.2f, .65f, .06f, -1, 150f) }),
+        ("bath_light", new[] { new Bulb(179f, 214.1f, 79.6f, .5f, .05f), new Bulb(179f, 222.66f, 79.6f, .5f, .05f), new Bulb(179f, 231.22f, 79.6f, .5f, .05f), new Bulb(179f, 239.78f, 79.6f, .5f, .05f), new Bulb(219.2f, 248.8f, 106.2f, .65f, .06f, -1, 150f), new Bulb(225.6f, 248.8f, 106.2f, .65f, .06f, -1, 150f), new Bulb(219.2f, 248.8f, 104f, .03f, .06f), new Bulb(225.6f, 248.8f, 104f, .03f, .06f) }),
         ("bedroom_lamp", new[] { new Bulb(261.5f, 40.1f, 73f, 3.2f, .12f, 1, 150f), new Bulb(261.5f, 40.1f, 70f, .5f, .12f) }),
     };
 
@@ -196,7 +199,7 @@ public static partial class LampBake
                 l.spotAngle = b.angle; l.innerSpotAngle = b.angle * .55f;
             }
             l.lightmapBakeType = LightmapBakeType.Baked;
-            l.color = new Color(.955f, .99f, 1.03f);     // near white: the scan's own white balance
+            l.color = Tint(b);     // near white: the scan's own white balance
             l.intensity = b.power; l.range = 20f; l.bounceIntensity = 1f;
             l.shadows = LightShadows.Soft; l.shadowRadius = b.radius;
         }
