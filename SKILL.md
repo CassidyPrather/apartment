@@ -196,7 +196,8 @@ Nothing that changes art or the scene is committed until Claude has looked at it
 2. **UVs:** render with a checker texture and look for stretching,
    seams in visible places, and inconsistent texel density.
 3. **Materials:** do a lit render and check color, roughness, and scale against the reference.
-4. **Unity:** check the Scene/Game view from the matching viewpoints via the Unity MCP.
+4. **Unity:** check the Scene/Game view from the matching viewpoints via [UnityMCP](https://github.com/isuzu-shiranui/UnityMCP)
+   (`isuzu-unity-cli call capture_screenshot`).
    The console must be free of new errors and warnings, and the scene must be checked on
    both the PC and Android build targets.
 5. The Unity editor is the acceptance gate. This is a static world, so what the editor shows is

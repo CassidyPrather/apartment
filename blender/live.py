@@ -250,31 +250,12 @@ def sheet(looks):
 
 
 def unity(code):
-    """Runs C# in the open editor through its MCP bridge. Reference/live/unity.txt names the project."""
-    import urllib.request
-    url, head = os.environ.get("UNITY_MCP", "http://127.0.0.1:8081/mcp"), {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
-
-    def rpc(method, params=None, id=None):
-        body = {"jsonrpc": "2.0", "method": method, "params": params or {}}
-        if id:
-            body["id"] = id
-        r = urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), head), timeout=600)
-        head["Mcp-Session-Id"] = r.headers.get("Mcp-Session-Id") or head.get("Mcp-Session-Id", "")
-        t = r.read().decode("utf-8", "replace")
-        docs = [t] if t.lstrip().startswith("{") else [q[5:] for q in t.splitlines() if q.startswith("data:")]
-        return next((d for d in map(json.loads, docs) if "id" in d), None)
-
-    def call(tool, **args):
-        return json.loads(rpc("tools/call", {"name": tool, "arguments": args}, 2)["result"]["content"][0]["text"])
-    rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "live", "version": "1"}}, 1)
-    rpc("notifications/initialized")
-    r = call("set_active_instance", instance=open(os.path.join(LIVE, "unity.txt")).read().strip())
-    if not r.get("success"):
-        sys.exit(f"wrong or missing editor: {r}")
-    r = call("execute_code", action="execute", code=code)
-    if not r.get("success"):
-        sys.exit(json.dumps(r)[:1500])
-    return r["data"]["result"]
+    """Runs C# in the editor that has this project open, through UnityMCP's isuzu-unity-cli."""
+    r = subprocess.run(["isuzu-unity-cli", "call", "execute_code", "--bare", "--wait-timeout", "600", "--file", "-"],
+                       input=code.encode(), stdout=subprocess.PIPE, cwd=ROOT)
+    if r.returncode:
+        sys.exit(f"isuzu-unity-cli stopped with {r.returncode}")
+    return r.stdout.decode("utf-8", "replace").rstrip("\r\n")
 
 
 def poses():
